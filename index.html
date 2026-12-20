@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DJqy² · 收藏的 DJ 混音</title>
+<meta name="description" content="DJqy² 平时收的 DJ 混音歌单，23 首，在线听或直接下载原文件。">
+<meta name="theme-color" content="#07060c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23120e1c'/%3E%3Ctext x='32' y='43' font-family='Arial Black,Arial' font-size='30' font-weight='900' text-anchor='middle' fill='%23ff7a45'%3Eq%C2%B2%3C/text%3E%3C/svg%3E">
+<style>
+@font-face{font-family:'ArchivoBlack';src:url('fonts/archivo-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'JBMono';src:url('fonts/jbmono-400.woff2') format('woff2');font-weight:100 800;font-display:swap}
+
+:root{
+  --bg:#07060c;
+  --txt:#f6f4fb;
+  --dim:rgba(255,255,255,.62);
+  --mute:rgba(255,255,255,.4);
+  --line:rgba(255,255,255,.13);
+  --line-2:rgba(255,255,255,.26);
+  --accent:#ff5a2a;
+  --accent-2:#ff2e78;
+  --side:348px;
+  --player:88px;
+  --radius:28px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scrollbar-color:rgba(255,255,255,.22) transparent;background:var(--bg)}
+body{
+  min-height:100vh;
+  background:var(--bg);
+  color:var(--txt);
+  font-family:"PingFang SC","HarmonyOS Sans SC","MiSans","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",sans-serif;
+  font-size:15px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+::selection{background:rgba(255,110,60,.85);color:#160905}
+button,input,a{-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+ol{list-style:none}
+.mono{font-family:'JBMono',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace}
+
+/* ---------- 背景光斑 ---------- */
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:#08070e;overflow:hidden}
+.bg i{position:absolute;display:block;border-radius:50%}
+.bg i:nth-child(1){left:-14vw;bottom:-24vh;width:38vw;height:38vw;background:#ff5a2a;opacity:.3}
+.bg i:nth-child(2){right:-10vw;top:-22vh;width:34vw;height:34vw;background:#6a3dff;opacity:.36}
+.bg i:nth-child(3){right:0;bottom:-26vh;width:28vw;height:28vw;background:#0a6bff;opacity:.32}
+.bg i:nth-child(4){left:20vw;top:-14vh;width:18vw;height:18vw;background:#ff2e7e;opacity:.28}
+@keyframes drift{
+  0%{transform:translate3d(0,0,0) scale(1) rotate(0deg)}
+  100%{transform:translate3d(-2.5%,1.5%,0) scale(1.09) rotate(3deg)}
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- 玻璃基底 ---------- */
+.glass{
+  position:relative;
+  background:rgba(255,255,255,.085);
+  -webkit-backdrop-filter:blur(30px) saturate(175%);
+  backdrop-filter:blur(30px) saturate(175%);
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.32),
+    inset 0 -1px 0 rgba(255,255,255,.06),
+    0 24px 60px rgba(0,0,0,.38);
+}
+.glass > *{position:relative;z-index:1}
+
+/* ---------- 左侧玻璃卡 ---------- */
+.side{
+  position:fixed;left:18px;top:18px;bottom:120px;width:var(--side);z-index:10;
+  border-radius:34px;padding:26px 28px;
+  display:flex;flex-direction:column;
+  overflow:hidden;
+}
+.side-top{display:flex;justify-content:space-between;font-size:9.5px;letter-spacing:.2em;color:var(--mute);text-transform:uppercase}
+.logo{
+  font-family:'ArchivoBlack','Arial Black',Impact,sans-serif;font-weight:400;
+  font-size:clamp(68px,6.9vw,102px);line-height:.9;letter-spacing:-.04em;
+  margin-top:34px;user-select:none;
+}
+.logo .l1{display:block;color:#f6f4fb}
+.logo .l2{display:block;color:#ff5a2a}
+.logo .l2 sup{
+  font-size:.4em;vertical-align:super;letter-spacing:0;margin-left:.03em;
+  -webkit-text-fill-color:#fff;
+}
+.stamp{
+  align-self:flex-start;display:inline-flex;align-items:center;margin-top:22px;padding:7px 15px 7px 13px;
+  border-radius:999px;transform:rotate(-2deg);
+  background:rgba(255,90,42,.16);
+  border:1px solid rgba(255,160,110,.55);
+  box-shadow:inset 0 1px 0 rgba(255,225,205,.55), 0 8px 24px rgba(255,70,40,.22);
+  font-size:11.5px;letter-spacing:.2em;font-weight:600;color:#ffe4d4;white-space:nowrap;
+}
+.stamp::before{content:"";width:7px;height:7px;border-radius:50%;margin-right:9px;background:#ff8a5c;box-shadow:0 0 10px 2px rgba(255,120,70,.8);flex:none}
+.intro{margin-top:24px;font-size:13.5px;line-height:1.95;color:var(--dim);max-width:26em}
+.intro b{color:#fff;font-weight:600}
+.stats{display:grid;grid-template-columns:.8fr 1.25fr 1fr;gap:8px;margin-top:auto}
+.tile{border-radius:18px;padding:10px 10px 8px;overflow:hidden;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.11);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22);
+}
+.tile dt{font-size:9px;letter-spacing:.18em;color:var(--mute);text-transform:uppercase;line-height:1.2}
+.tile dd{font-family:'ArchivoBlack','Arial Black',sans-serif;font-size:17.5px;line-height:1.35;margin-top:3px;letter-spacing:-.03em;color:#fff;white-space:nowrap}
+.side-foot{margin-top:16px;font-size:9.5px;letter-spacing:.14em;color:var(--mute)}
+
+/* ---------- 主体 ---------- */
+.main{position:relative;z-index:1;margin-left:384px;padding:18px 22px 0 0;min-height:100vh}
+.wrap{padding-bottom:138px}
+.ticker{
+  overflow:hidden;border-radius:999px;padding:9px 0;margin-bottom:14px;white-space:nowrap;user-select:none;
+}
+.ticker-track{display:inline-flex;align-items:center;animation:marq 46s linear infinite;will-change:transform}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker-track span{font-family:'JBMono',monospace;font-size:9.5px;letter-spacing:.24em;color:var(--mute);padding:0 14px;text-transform:uppercase}
+.ticker-track em{font-style:normal;color:#ff8a5c;font-size:9px;text-shadow:0 0 10px rgba(255,110,60,.8)}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+.list-head{display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap;padding:26px 8px 22px}
+.lh-l{display:flex;align-items:baseline;gap:14px}
+.lh-l h2{font-size:32px;font-weight:800;letter-spacing:.04em;line-height:1;
+  color:#fff;}
+.lh-l .mono{font-size:10px;color:var(--mute);letter-spacing:.16em}
+.lh-r{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.seg{
+  position:relative;display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;overflow:visible;
+  background:rgba(255,255,255,.06);
+}
+.seg-ind{
+  position:absolute;left:0;top:4px;bottom:4px;width:0;border-radius:999px;z-index:0;
+  background:rgba(255,255,255,.16);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65), inset 0 -1px 0 rgba(255,255,255,.14), 0 4px 14px rgba(0,0,0,.22);
+  transition:transform .32s cubic-bezier(.3,.9,.3,1.15), width .32s cubic-bezier(.3,.9,.3,1.1);
+  pointer-events:none;
+}
+.tab{position:relative;z-index:1;font-family:'JBMono',monospace;font-size:10.5px;letter-spacing:.1em;color:var(--dim);
+  padding:7px 13px;border-radius:999px;text-transform:uppercase;transition:color .2s;white-space:nowrap}
+.tab sup{font-size:8.5px;margin-left:3px;opacity:.55;vertical-align:top;position:relative;top:.15em}
+.tab:hover{color:#fff}
+.tab.on{color:#fff}
+.search{
+  display:flex;align-items:center;gap:8px;border-radius:999px;padding:8px 14px;width:176px;overflow:hidden;
+  background:rgba(255,255,255,.06);
+}
+.search svg{width:13px;height:13px;flex:none;color:var(--mute);position:relative;z-index:1}
+.search input{width:100%;background:none;border:0;outline:0;color:#fff;font-size:12.5px;font-family:inherit;position:relative;z-index:1}
+.search input::placeholder{color:var(--mute)}
+.search:focus-within{border-color:rgba(255,160,110,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.32), 0 0 0 3px rgba(255,100,50,.16), 0 24px 60px rgba(0,0,0,.38)}
+
+.cols{display:grid;grid-template-columns:40px minmax(0,1fr) 140px 56px 56px 46px;gap:0;padding:0 16px 10px;font-size:9.5px;letter-spacing:.18em;color:rgba(255,255,255,.36)}
+.cols span:nth-child(4),.cols span:nth-child(5){text-align:right}
+.cols span:last-child{text-align:center}
+
+/* ---------- 曲目行 ---------- */
+.track{
+  display:grid;grid-template-columns:minmax(0,1fr) 46px;align-items:center;
+  padding:0 8px;margin-bottom:6px;border-radius:22px;
+  border:1px solid transparent;
+  transition:background .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.track .row{display:grid;grid-template-columns:40px minmax(0,1fr) 140px 56px 56px;align-items:center;text-align:left;padding:13px 0;min-height:70px;width:100%}
+.track:hover{
+  background:rgba(255,255,255,.075);
+  border-color:rgba(255,255,255,.17);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.26), 0 12px 34px rgba(0,0,0,.2);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);
+  backdrop-filter:blur(18px) saturate(160%);
+}
+.c-num{font-size:11px;color:var(--mute);letter-spacing:.06em}
+.c-num .eq{display:none;align-items:flex-end;gap:2.5px;height:13px}
+.c-num .eq i{display:block;width:2.5px;border-radius:2px;background:#ff8a5c;box-shadow:0 0 8px rgba(255,120,70,.7);animation:bounce .9s ease-in-out infinite;transform-origin:bottom}
+.c-num .eq i:nth-child(1){height:40%;animation-delay:0s}
+.c-num .eq i:nth-child(2){height:100%;animation-delay:.18s}
+.c-num .eq i:nth-child(3){height:65%;animation-delay:.36s}
+@keyframes bounce{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+.track.playing .c-num .n{display:none}
+.track.playing .c-num .eq{display:flex}
+.track.playing .c-num .eq i{animation-play-state:paused}
+.track.playing.is-playing .c-num .eq i{animation-play-state:running}
+.track.playing{
+  background:rgba(255,90,42,.16);
+  border-color:rgba(255,158,110,.45);
+  box-shadow:inset 0 1px 0 rgba(255,228,210,.42), inset 0 -1px 0 rgba(255,120,70,.12), 0 10px 36px rgba(255,74,36,.18);
+  -webkit-backdrop-filter:blur(18px) saturate(170%);
+  backdrop-filter:blur(18px) saturate(170%);
+}
+.track.playing:hover{border-color:rgba(255,180,140,.62);background:rgba(255,90,42,.23)}
+.track.playing .t{color:#ffc4a6;text-shadow:0 0 22px rgba(255,110,60,.35)}
+.c-title{min-width:0;padding-right:16px}
+.c-title .t{display:block;font-size:16px;font-weight:700;line-height:1.35;letter-spacing:.012em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
+.c-title .s{display:flex;align-items:center;gap:8px;margin-top:3px;font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{font-family:'JBMono',monospace;font-size:9px;letter-spacing:.08em;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);border-radius:999px;padding:1px 7px;color:rgba(255,255,255,.72);flex:none;font-weight:400}
+.c-mix,.c-lang{font-size:12px;color:var(--dim);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:10px}
+.c-dur{font-size:12px;color:var(--dim);text-align:right;letter-spacing:.02em}
+.dl{
+  display:flex;align-items:center;justify-content:center;width:34px;height:34px;margin:0 auto;border-radius:50%;
+  color:rgba(255,255,255,.72);
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.24);
+  transition:background .2s,color .2s,border-color .2s,box-shadow .2s,transform .15s;
+}
+.dl svg{width:15px;height:15px;transition:transform .15s}
+.dl:hover{
+  color:#1a0a05;border-color:transparent;transform:translateY(-1px);
+  background:#ff5a2a;
+  box-shadow:inset 0 1px 0 rgba(255,240,225,.55), 0 6px 20px rgba(255,80,40,.4);
+}
+.dl:hover svg{transform:translateY(1.5px)}
+.empty{display:none;padding:60px 0;text-align:center;color:var(--mute);font-size:13px;letter-spacing:.06em}
+.list-foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:18px 14px 0;font-size:11px;color:var(--mute);letter-spacing:.1em}
+.list-foot .mono{font-size:9.5px}
+
+/* ---------- 底部悬浮玻璃播放器 ---------- */
+.player{
+  position:fixed;left:18px;right:18px;bottom:16px;height:var(--player);z-index:50;
+  border-radius:30px;padding:0 22px;overflow:hidden;
+  display:grid;grid-template-columns:minmax(200px,300px) minmax(0,1fr) 236px;align-items:center;gap:26px;
+  background:rgba(19,15,28,.9);
+  -webkit-backdrop-filter:blur(36px) saturate(190%);
+  backdrop-filter:blur(36px) saturate(190%);
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.38), inset 0 -1px 0 rgba(255,255,255,.07), 0 26px 70px rgba(0,0,0,.48);
+}
+.p-info{display:flex;align-items:center;gap:14px;min-width:0}
+.p-num{
+  width:52px;height:52px;flex:none;border-radius:16px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'ArchivoBlack','Arial Black',sans-serif;font-size:20px;letter-spacing:-.02em;color:#fff;user-select:none;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35);
+  transition:background .25s,border-color .25s,color .25s,box-shadow .25s;
+}
+.player.playing .p-num{
+  background:#ff5a2a;border-color:rgba(255,210,180,.5);color:#1a0a05;
+  box-shadow:inset 0 1px 0 rgba(255,245,232,.75), 0 8px 26px rgba(255,80,40,.45);
+}
+.p-meta{min-width:0}
+.p-title{font-size:14.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.4;color:#fff}
+.p-sub{font-size:11px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.p-center{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;width:100%}
+.p-btns{display:flex;align-items:center;gap:10px}
+.pb{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:50%;color:rgba(255,255,255,.78);
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.26);
+  transition:background .2s,color .2s,transform .12s,box-shadow .2s}
+.pb:hover{background:rgba(255,255,255,.16);color:#fff}
+.pb:active{transform:scale(.94)}
+.pb svg{width:13px;height:13px}
+.pb.play{
+  width:44px;height:44px;margin:0 4px;border:0;color:#1c0b04;
+  background:#ff5a2a;
+  box-shadow:inset 0 1px 1px rgba(255,250,240,.8), inset 0 -2px 4px rgba(110,0,30,.35), 0 8px 24px rgba(255,80,40,.48);
+  position:relative;overflow:hidden;
+}
+.pb.play::before{content:"";position:absolute;left:16%;right:16%;top:4px;height:34%;border-radius:50%;background:rgba(255,255,255,.2);pointer-events:none}
+.pb.play:hover{background:#ff6b3b;color:#1c0b04;box-shadow:inset 0 1px 1px rgba(255,250,240,.85), 0 10px 28px rgba(255,80,40,.6)}
+.pb.play svg{width:14px;height:14px;position:relative;z-index:1}
+.pb.play .i-pause{display:none}
+.player.playing .pb.play .i-play{display:none}
+.player.playing .pb.play .i-pause{display:block}
+.p-prog{display:grid;grid-template-columns:36px minmax(0,1fr) 36px;align-items:center;gap:10px;width:100%}
+.p-t{font-size:10.5px;color:var(--dim);letter-spacing:.04em}
+.p-t.cur{text-align:right}
+.p-bar{position:relative;height:22px;cursor:pointer;touch-action:none}
+.p-bar::before{content:"";position:absolute;left:0;right:0;top:50%;height:5px;border-radius:99px;background:rgba(255,255,255,.14);box-shadow:inset 0 1px 2px rgba(0,0,0,.28), inset 0 -1px 0 rgba(255,255,255,.12);transform:translateY(-50%);transition:height .14s}
+.p-bar:hover::before{height:7px}
+.p-fill{position:absolute;left:0;top:50%;height:5px;width:0;border-radius:99px;transform:translateY(-50%);transition:height .14s;
+  background:#ff5a2a;
+  box-shadow:0 0 12px rgba(255,96,50,.55), inset 0 1px 0 rgba(255,255,255,.5);}
+.p-bar:hover .p-fill{height:7px}
+.p-knob{position:absolute;top:50%;left:0;width:14px;height:14px;border-radius:50%;transform:translate(-50%,-50%) scale(0);transition:transform .16s cubic-bezier(.3,1.4,.5,1);
+  background:#fff;
+  box-shadow:0 2px 8px rgba(0,0,0,.4), 0 0 0 1px rgba(255,255,255,.3), 0 0 14px rgba(255,140,90,.7);}
+.p-bar:hover .p-knob{transform:translate(-50%,-50%) scale(1)}
+.p-right{display:flex;align-items:center;justify-content:flex-end;gap:16px}
+#viz{width:108px;height:34px;display:block;overflow:visible}
+.p-dl{
+  display:flex;align-items:center;gap:7px;padding:9px 15px;border-radius:999px;white-space:nowrap;
+  font-size:11px;letter-spacing:.1em;color:#fff;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3);
+  transition:background .2s,color .2s,border-color .2s,box-shadow .2s;
+}
+.p-dl svg{width:13px;height:13px}
+.p-dl span{font-family:'JBMono',monospace}
+.p-dl:hover{color:#1a0a05;border-color:transparent;background:#ff5a2a;box-shadow:inset 0 1px 0 rgba(255,240,225,.55), 0 8px 24px rgba(255,80,40,.4)}
+.p-dl.off{opacity:.35;pointer-events:none}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:1180px){
+  :root{--side:316px}
+  .main{margin-left:350px;padding-right:16px}
+  .player{grid-template-columns:minmax(170px,240px) minmax(0,1fr) 190px;gap:16px;padding:0 18px}
+  .cols{grid-template-columns:40px minmax(0,1fr) 112px 52px 52px 46px}
+  .track .row{grid-template-columns:40px minmax(0,1fr) 112px 52px 52px}
+  #viz{display:none}
+}
+@media (max-width:940px){
+  :root{--player:128px}
+  .bg{filter:blur(56px);opacity:.85}
+  .side{position:static;width:auto;margin:12px 12px 0;border-radius:30px;padding:22px 22px 24px;display:block;overflow:hidden}
+  .logo{font-size:84px;margin-top:24px}
+  .stamp{margin-top:18px}
+  .intro{margin-top:20px;max-width:none;font-size:13px}
+  .stats{margin-top:22px;grid-template-columns:repeat(3,minmax(0,1fr));max-width:340px}
+  .side-foot{margin-top:14px}
+  .main{margin-left:0;padding:12px 12px 0}
+  .wrap{padding-bottom:146px}
+  .list-head{padding:20px 4px 18px;align-items:flex-start}
+  .lh-l h2{font-size:27px}
+  .lh-r{width:100%;gap:10px}
+  .search{order:-1;width:100%;padding:10px 15px}
+  .seg{max-width:100%;overflow-x:auto;scrollbar-width:none}
+  .seg::-webkit-scrollbar{display:none}
+  .cols,.track .row{grid-template-columns:30px minmax(0,1fr) 48px 44px}
+  .cols span:nth-child(3),.cols span:nth-child(4),.c-mix,.c-lang{display:none}
+  .cols{padding:0 16px 8px}
+  .track{grid-template-columns:minmax(0,1fr) 44px;padding:0 6px;border-radius:20px;margin-bottom:5px}
+  .track .row{padding:12px 0;min-height:62px}
+  .c-title .t{font-size:15px}
+  .dl{width:32px;height:32px}
+  .list-foot{padding:14px 8px 0}
+  .player{
+    left:10px;right:10px;bottom:10px;height:var(--player);border-radius:28px;padding:12px 14px 10px;
+    grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:6px 10px;align-content:space-between;
+  }
+  .p-info{grid-column:1;align-self:center}
+  .p-sub{display:none}
+  .p-num{width:42px;height:42px;font-size:16px;border-radius:13px}
+  .p-right{grid-column:2;align-self:center;gap:0}
+  .p-dl{width:38px;height:38px;padding:0;justify-content:center;margin-right:52px}
+  .p-dl span{display:none}
+  .p-center{grid-column:1 / -1;grid-row:2;position:static}
+  .p-prog{grid-template-columns:32px minmax(0,1fr) 32px;gap:8px}
+  .p-btns{position:absolute;right:14px;top:11px;gap:0}
+  .p-btns .pb.prev,.p-btns .pb.next{display:none}
+  .pb.play{width:44px;height:44px;margin:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .ticker-track,.bg{animation:none}
+  *{transition:none!important;animation-duration:.001s!important}
+}
+</style>
+</head>
+<body>
+
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<aside class="side glass">
+  <div class="side-top mono"><span>DJqy² / MIXTAPE</span><span>VOL.01</span></div>
+  <h1 class="logo"><span class="l1">DJ</span><span class="l2">qy<sup>2</sup></span></h1>
+  <div class="stamp">自用歌单 · 随便拿</div>
+  <p class="intro">这两年收的 DJ 混音，老歌重编为主，粤语、国语、抖音上刷到的旋律都有。没按什么顺序排，看到哪首点哪首。<b>想留着就下载，都是原文件，没压缩过。</b></p>
+  <dl class="stats">
+    <div class="tile"><dt>曲目</dt><dd id="sCount">23</dd></div>
+    <div class="tile"><dt>总时长</dt><dd id="sDur">2:03:48</dd></div>
+    <div class="tile"><dt>文件</dt><dd>306M</dd></div>
+  </dl>
+  <div class="side-foot mono">2026 冬整理 · 后面有新的再往里塞</div>
+</aside>
+
+<main class="main">
+  <div class="wrap">
+    <div class="ticker glass" aria-hidden="true">
+      <div class="ticker-track" id="ticker">
+        <span>ELECTRO MIX</span><em>✦</em><span>PROG HOUSE</span><em>✦</em><span>粤语老歌</span><em>✦</em><span>国语男声</span><em>✦</em><span>国语女声</span><em>✦</em><span>抖音旋律</span><em>✦</em><span>老歌重制</span><em>✦</em><span>原文件下载</span><em>✦</em>
+      </div>
+    </div>
+
+    <header class="list-head">
+      <div class="lh-l">
+        <h2>曲目</h2>
+        <span class="mono" id="countLabel">23 TRACKS</span>
+      </div>
+      <div class="lh-r">
+        <div class="seg glass" id="seg">
+          <span class="seg-ind" id="segInd"></span>
+          <button class="tab on" data-f="all">全部<sup>23</sup></button>
+          <button class="tab" data-f="electro">Electro<sup>10</sup></button>
+          <button class="tab" data-f="prog">ProgHouse<sup>10</sup></button>
+          <button class="tab" data-f="other">其他<sup>3</sup></button>
+        </div>
+        <label class="search glass">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="q" type="search" placeholder="搜歌名 / DJ" autocomplete="off">
+        </label>
+      </div>
+    </header>
+
+    <div class="cols mono">
+      <span>#</span><span>曲名 / 歌手 · 混音</span><span>混音</span><span>语言</span><span>时长</span><span></span>
+    </div>
+
+    <ol id="list"></ol>
+    <p class="empty" id="empty">翻遍了，没这首。换个词试试。</p>
+
+    <div class="list-foot">
+      <span>一共 23 首，听到喜欢的就带走。自己听、拷给朋友都行。</span>
+      <span class="mono">DJqy² — 2026</span>
+    </div>
+  </div>
+</main>
+
+<div class="player glass" id="player" aria-label="播放器">
+  <div class="p-info">
+    <div class="p-num" id="pNum">00</div>
+    <div class="p-meta">
+      <div class="p-title" id="pTitle">挑一首开始</div>
+      <div class="p-sub" id="pSub">点列表里的曲目直接放</div>
+    </div>
+  </div>
+  <div class="p-center">
+    <div class="p-btns">
+      <button class="pb prev" id="btnPrev" aria-label="上一首"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+      <button class="pb play" id="btnPlay" aria-label="播放/暂停">
+        <svg class="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>
+        <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+      </button>
+      <button class="pb next" id="btnNext" aria-label="下一首"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+    </div>
+    <div class="p-prog">
+      <span class="p-t mono" id="tCur">0:00</span>
+      <div class="p-bar" id="bar" role="slider" aria-label="播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+        <div class="p-fill" id="fill"></div>
+        <div class="p-knob" id="knob"></div>
+      </div>
+      <span class="p-t mono" id="tDur">0:00</span>
+    </div>
+  </div>
+  <div class="p-right">
+    <canvas id="viz" width="216" height="68"></canvas>
+    <a class="p-dl off" id="pDl" href="#" download aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span>下载</span></a>
+  </div>
+</div>
+
+<audio id="audio" preload="metadata"></audio>
+
+<script>
+var TRACKS = [
+ {f:"audio/01.mp3", t:"信仰 Hai Phút Hơn", a:"半吨兄弟", dj:"DjBIN", m:"Electro Mix", l:"国语", s:"electro", d:489.4, dl:"半吨兄弟 - 信仰 (DjBIN Electro Mix).mp3"},
+ {f:"audio/02.mp3", t:"半点心", a:"草蜢", dj:"Dj阿玮", m:"Electro Mix", l:"粤语", s:"electro", d:354.0, tag:"v2", dl:"草蜢 - 半点心 (Dj阿玮 Electro Mix 粤语男).mp3"},
+ {f:"audio/03.mp3", t:"半点心", a:"草蜢", dj:"DjPad仔", m:"ProgHouse Mix", l:"粤语", s:"prog", d:300.1, tag:"旋律版", dl:"草蜢 - 半点心 (DjPad仔 ProgHouse Mix 旋律版).mp3"},
+ {f:"audio/04.mp3", t:"半点心", a:"B.A.D", dj:"Dj阿玮", m:"ProgHouse Mix", l:"国语", s:"prog", d:316.9, dl:"B.A.D - 半点心 (Dj阿玮 ProgHouse Mix 国语男).mp3"},
+ {f:"audio/05.mp3", t:"黑白照", a:"邓丽欣", dj:"Dj花生", m:"ProgHouse Mix", l:"粤语", s:"prog", d:431.3, dl:"邓丽欣 - 黑白照 (Dj花生 ProgHouse Mix 粤语女).mp3"},
+ {f:"audio/06.mp3", t:"悬溺", a:"葛东琪", dj:"Dj阿智", m:"ProgHouse Mix", l:"国语", s:"prog", d:314.9, dl:"葛东琪 - 悬溺 (Dj阿智 ProgHouse Mix 国语男).mp3"},
+ {f:"audio/07.mp3", t:"莫问归期", a:"蒋雪儿", dj:"DjAj", m:"ProgHouse Mix", l:"国语", s:"prog", d:341.2, dl:"蒋雪儿 - 莫问归期 (DjAj ProgHouse Mix 国语女).mp3"},
+ {f:"audio/08.mp3", t:"落了白", a:"蒋雪儿", dj:"DjXx", m:"Electro Mix", l:"国语", s:"electro", d:304.8, dl:"蒋雪儿 - 落了白 (DjXx Electro Mix 国语女).mp3"},
+ {f:"audio/09.mp3", t:"皇冠一刻钟", a:"经典复古", dj:"DjBIN", m:"Electro Mix", l:"旋律", s:"electro", d:392.8, dl:"经典复古 - 皇冠一刻钟 (DjBIN Electro Mix).mp3"},
+ {f:"audio/10.mp3", t:"30年前 50年后", a:"精卫", dj:"Dj阿燦", m:"ProgHouse Remix", l:"", s:"prog", d:301.7, dl:"精卫 - 30年前 50年后 (Dj阿燦 ProgHouse Remix).mp3"},
+ {f:"audio/11.mp3", t:"不潮不用花钱", a:"林俊杰", dj:"海南Dj茂", m:"Electro Mix", l:"国语", s:"electro", d:372.1, dl:"林俊杰 - 不潮不用花钱 (海南Dj茂 Electro Mix 国语男).mp3"},
+ {f:"audio/12.wav", t:"青花瓷（旋律）", a:"", dj:"4AGX", m:"Remix", l:"旋律", s:"other", d:123.9, tag:"WAV", dl:"青花瓷 旋律 (4AGX Remix).wav"},
+ {f:"audio/13.mp3", t:"心要让你听见", a:"邰正宵", dj:"McYy", m:"Electro Mix", l:"国语", s:"electro", d:388.9, dl:"邰正宵 - 心要让你听见 (McYy Electro Mix 国语男).mp3"},
+ {f:"audio/14.mp3", t:"心要让你听见", a:"", dj:"DJ与政", m:"DJ 版", l:"国语", s:"other", d:331.9, dl:"DJ与政 - 心要让你听见 (DJ版).mp3"},
+ {f:"audio/15.mp3", t:"别怕我伤心", a:"张信哲", dj:"McYy", m:"Electro Mix", l:"国语", s:"electro", d:390.9, dl:"张信哲 - 别怕我伤心 (McYy Electro Mix 国语男).mp3"},
+ {f:"audio/16.mp3", t:"别怕我伤心", a:"张信哲", dj:"Mcyy", m:"Electro House", l:"国语", s:"electro", d:397.2, tag:"2015", dl:"张信哲 - 别怕我伤心 (Mcyy Electro House Rmx 2015).mp3"},
+ {f:"audio/17.mp3", t:"花海", a:"周杰伦", dj:"DjRLM", m:"ProgHouse Mix", l:"国语", s:"prog", d:417.0, dl:"周杰伦 - 花海 (DjRLM ProgHouse Mix 国语男).mp3"},
+ {f:"audio/18.mp3", t:"一万个舍不得", a:"庄心妍", dj:"Mc午夜", m:"Electro Mix", l:"国语", s:"electro", d:466.1, dl:"庄心妍 - 一万个舍不得 (Mc午夜 Electro Mix 国语女).mp3"},
+ {f:"audio/19.mp3", t:"Baby Don't Cry 人鱼的眼泪", a:"EXO", dj:"DjXz", m:"ProgHouse Mix", l:"国语", s:"prog", d:357.8, tag:"v2", dl:"EXO - Baby Don't Cry 人鱼的眼泪 (DjXz ProgHouse Mix).mp3"},
+ {f:"audio/20.mp3", t:"Baby Don't Cry 人鱼的眼泪（旋律）", a:"", dj:"DjAx星", m:"ProgHouse Mix", l:"旋律", s:"prog", d:95.6, tag:"2024", dl:"Baby Don't Cry 人鱼的眼泪 旋律 (DjAx星 ProgHouse Mix 2024).mp3"},
+ {f:"audio/21.mp3", t:"Rise And Fall", a:"Camelot", dj:"南宁Dj小航", m:"ProgHouse Remix", l:"", s:"prog", d:415.3, tag:"健锋修改版", dl:"Camelot - Rise And Fall (南宁Dj小航 ProgHouse Remix 健锋修改版).mp3"},
+ {f:"audio/22.mp3", t:"抖音大气旋律", a:"", dj:"Dj林辞", m:"Electro 2026", l:"旋律", s:"electro", d:91.1, dl:"抖音大气旋律 (Dj林辞 Electro 2026).mp3"},
+ {f:"audio/23.mp3", t:"旋律 6", a:"", dj:"", m:"片段", l:"旋律", s:"other", d:32.5, dl:"旋律 6.mp3"}
+];
+
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var list = $('list'), audio = $('audio'), player = $('player');
+  var cur = -1, filter = 'all', kw = '';
+  var actx = null, analyser = null, data = null, srcNode = null;
+
+  function fmt(s){
+    if(!isFinite(s) || s < 0) s = 0;
+    s = Math.floor(s);
+    var m = Math.floor(s/60), r = s%60;
+    return m + ':' + (r<10?'0':'') + r;
+  }
+  function pad(n){ return n<10 ? '0'+n : ''+n; }
+  function subText(tr){
+    var p = [];
+    if(tr.a) p.push(tr.a);
+    if(tr.dj) p.push(tr.dj);
+    return p.join(' / ') || '佚名';
+  }
+
+  /* ---- 列表渲染 ---- */
+  function matches(tr){
+    if(filter !== 'all' && tr.s !== filter) return false;
+    if(kw){
+      var hay = (tr.t + ' ' + tr.a + ' ' + tr.dj + ' ' + tr.m + ' ' + tr.l).toLowerCase();
+      if(hay.indexOf(kw) === -1) return false;
+    }
+    return true;
+  }
+  function render(){
+    var html = '', shown = 0;
+    for(var i=0;i<TRACKS.length;i++){
+      var tr = TRACKS[i];
+      if(!matches(tr)) continue;
+      shown++;
+      html += '<li class="track' + (i===cur ? ' playing' : '') + (i===cur && !audio.paused ? ' is-playing' : '') + '" data-i="'+i+'">' +
+        '<button class="row" type="button" aria-label="播放 '+tr.t.replace(/"/g,'')+'">' +
+          '<span class="c-num mono"><span class="n">'+pad(i+1)+'</span><span class="eq"><i></i><i></i><i></i></span></span>' +
+          '<span class="c-title"><span class="t">'+tr.t+'</span><span class="s">'+subText(tr)+(tr.tag?'<span class="tag">'+tr.tag+'</span>':'')+'</span></span>' +
+          '<span class="c-mix">'+tr.m+'</span>' +
+          '<span class="c-lang">'+(tr.l||'—')+'</span>' +
+          '<span class="c-dur mono">'+fmt(tr.d)+'</span>' +
+        '</button>' +
+        '<a class="dl" href="'+tr.f+'" download="'+tr.dl+'" aria-label="下载 '+tr.t.replace(/"/g,'')+'" title="下载原文件">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>' +
+        '</a>' +
+      '</li>';
+    }
+    list.innerHTML = html;
+    $('empty').style.display = shown ? 'none' : 'block';
+    $('countLabel').textContent = shown + ' / ' + TRACKS.length + ' TRACKS';
+  }
+
+  /* ---- 播放 ---- */
+  function ensureAudio(){
+    try{
+      if(!actx){
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if(!AC) return;
+        actx = new AC();
+        srcNode = actx.createMediaElementSource(audio);
+        analyser = actx.createAnalyser();
+        analyser.fftSize = 128;
+        analyser.smoothingTimeConstant = .78;
+        data = new Uint8Array(analyser.frequencyBinCount);
+        srcNode.connect(analyser);
+        analyser.connect(actx.destination);
+      }
+      if(actx.state === 'suspended') actx.resume();
+    }catch(e){ actx = null; }
+  }
+
+  function updatePlayer(){
+    var tr = TRACKS[cur];
+    player.classList.toggle('playing', !audio.paused && cur >= 0);
+    if(!tr) return;
+    $('pNum').textContent = pad(cur+1);
+    $('pTitle').textContent = tr.t;
+    $('pSub').textContent = subText(tr) + ' · ' + tr.m + (tr.tag ? ' · ' + tr.tag : '');
+    $('pDl').classList.remove('off');
+    $('pDl').removeAttribute('aria-disabled');
+    $('pDl').href = tr.f;
+    $('pDl').setAttribute('download', tr.dl);
+    $('tDur').textContent = fmt(tr.d);
+    if('mediaSession' in navigator){
+      try{
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: tr.t,
+          artist: tr.a || tr.dj || 'DJqy²',
+          album: 'DJqy² 收藏'
+        });
+      }catch(e){}
+    }
+    document.title = (audio.paused ? '' : '▶ ') + tr.t + ' — DJqy²';
+  }
+
+  function load(i, play){
+    i = (i + TRACKS.length) % TRACKS.length;
+    cur = i;
+    var tr = TRACKS[i];
+    audio.src = tr.f;
+    audio.load();
+    if(play !== false){
+      ensureAudio();
+      audio.play().catch(function(){});
+    }
+    $('fill').style.width = '0%';
+    $('knob').style.left = '0%';
+    $('tCur').textContent = '0:00';
+    render();
+    updatePlayer();
+  }
+
+  function toggle(){
+    if(cur < 0){ load(0); return; }
+    if(audio.paused){ ensureAudio(); audio.play().catch(function(){}); }
+    else audio.pause();
+  }
+
+  list.addEventListener('click', function(e){
+    var dl = e.target.closest('.dl');
+    if(dl) return;
+    var row = e.target.closest('.track');
+    if(!row) return;
+    var i = +row.dataset.i;
+    if(i === cur) toggle();
+    else load(i);
+  });
+
+  $('btnPlay').addEventListener('click', toggle);
+  $('btnPrev').addEventListener('click', function(){
+    if(cur < 0){ load(0); return; }
+    if(audio.currentTime > 3){ audio.currentTime = 0; return; }
+    load(cur-1);
+  });
+  $('btnNext').addEventListener('click', function(){ cur < 0 ? load(0) : load(cur+1); });
+
+  audio.addEventListener('play', function(){ render(); updatePlayer(); });
+  audio.addEventListener('pause', function(){ render(); updatePlayer(); });
+  audio.addEventListener('loadedmetadata', function(){
+    if(cur >= 0 && isFinite(audio.duration)){ TRACKS[cur].d = audio.duration; $('tDur').textContent = fmt(audio.duration); }
+    syncStats();
+  });
+  audio.addEventListener('ended', function(){ load(cur+1); });
+  audio.addEventListener('timeupdate', function(){
+    var d = audio.duration || (TRACKS[cur] ? TRACKS[cur].d : 0);
+    var p = d ? Math.min(1, audio.currentTime / d) : 0;
+    $('fill').style.width = (p*100) + '%';
+    $('knob').style.left = (p*100) + '%';
+    $('tCur').textContent = fmt(audio.currentTime);
+    $('bar').setAttribute('aria-valuenow', Math.round(p*100));
+  });
+
+  /* 进度拖动 */
+  var bar = $('bar'), dragging = false;
+  function seekAt(e){
+    if(cur < 0) return;
+    var r = bar.getBoundingClientRect();
+    var x = (e.touches ? e.touches[0].clientX : e.clientX);
+    var p = Math.max(0, Math.min(1, (x - r.left) / r.width));
+    var d = audio.duration || (TRACKS[cur] ? TRACKS[cur].d : 0);
+    if(!d) return;
+    audio.currentTime = p * d;
+    $('fill').style.width = (p*100) + '%';
+    $('knob').style.left = (p*100) + '%';
+    $('tCur').textContent = fmt(p * d);
+  }
+  bar.addEventListener('pointerdown', function(e){ if(cur < 0) return; dragging = true; bar.setPointerCapture(e.pointerId); seekAt(e); });
+  bar.addEventListener('pointermove', function(e){ if(dragging) seekAt(e); });
+  bar.addEventListener('pointerup', function(){ dragging = false; });
+  bar.addEventListener('pointercancel', function(){ dragging = false; });
+  bar.addEventListener('keydown', function(e){
+    if(cur < 0) return;
+    if(e.key === 'ArrowRight'){ audio.currentTime = Math.min(audio.duration||0, audio.currentTime + 5); e.preventDefault(); }
+    if(e.key === 'ArrowLeft'){ audio.currentTime = Math.max(0, audio.currentTime - 5); e.preventDefault(); }
+  });
+
+  /* 分段筛选指示块 */
+  var seg = $('seg'), segInd = $('segInd');
+  function moveInd(){
+    var b = seg.querySelector('.tab.on');
+    if(!b) return;
+    segInd.style.width = b.offsetWidth + 'px';
+    segInd.style.transform = 'translateX(' + b.offsetLeft + 'px)';
+  }
+  seg.addEventListener('click', function(e){
+    var b = e.target.closest('.tab');
+    if(!b) return;
+    filter = b.dataset.f;
+    var all = seg.querySelectorAll('.tab');
+    for(var i=0;i<all.length;i++) all[i].classList.toggle('on', all[i] === b);
+    moveInd();
+    render();
+  });
+  window.addEventListener('resize', moveInd);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(moveInd);
+
+  $('q').addEventListener('input', function(e){
+    kw = e.target.value.trim().toLowerCase();
+    render();
+  });
+
+  /* 空格键 */
+  document.addEventListener('keydown', function(e){
+    var tag = (e.target.tagName || '').toLowerCase();
+    if(tag === 'input' || tag === 'textarea' || tag === 'button' || tag === 'a') return;
+    if(e.code === 'Space'){ e.preventDefault(); toggle(); }
+  });
+
+  /* 统计 */
+  function syncStats(){
+    var total = 0;
+    for(var i=0;i<TRACKS.length;i++) total += TRACKS[i].d;
+    total = Math.round(total);
+    var h = Math.floor(total/3600), m = Math.floor(total%3600/60), s = total%60;
+    $('sDur').textContent = h + ':' + pad(m) + ':' + pad(s);
+    $('sCount').textContent = TRACKS.length;
+  }
+
+  /* 可视化：发光玻璃柱 */
+  var cv = $('viz'), cx = cv.getContext('2d');
+  var W = 216, H = 68, N = 30, DPR = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = W * DPR; cv.height = H * DPR; cx.scale(DPR, DPR);
+  function roundBar(x, y, w, h, r){
+    r = Math.min(r, w/2, h/2);
+    cx.beginPath();
+    cx.moveTo(x+r, y);
+    cx.arcTo(x+w, y, x+w, y+h, r);
+    cx.arcTo(x+w, y+h, x, y+h, r);
+    cx.arcTo(x, y+h, x, y, r);
+    cx.arcTo(x, y, x+w, y, r);
+    cx.closePath();
+  }
+  function drawViz(t){
+    requestAnimationFrame(drawViz);
+    cx.clearRect(0,0,W,H);
+    if(analyser && data) analyser.getByteFrequencyData(data);
+    var gap = 3.6, bw = (W - gap*(N-1)) / N;
+    var playing = analyser && !audio.paused;
+    for(var i=0;i<N;i++){
+      var v;
+      if(playing){
+        var idx = Math.floor(Math.pow(i/N, 1.5) * (analyser.frequencyBinCount*0.72)) + 1;
+        v = (data[idx] || 0) / 255;
+        v = Math.pow(v, 1.3);
+      } else {
+        v = 0.06 + 0.05 * Math.abs(Math.sin(t/1000 + i*0.45));
+      }
+      v = Math.max(0.05, Math.min(1, v));
+      var bh = Math.max(3, v * (H - 4));
+      var x = i * (bw + gap);
+      if(playing){
+        cx.save();
+        cx.shadowColor = 'rgba(255,96,50,.75)';
+        cx.shadowBlur = 10;
+        cx.globalAlpha = .5 + v*.5;
+        cx.fillStyle = 'rgba(255,104,56,.95)';
+      } else {
+        cx.globalAlpha = 1;
+        cx.fillStyle = 'rgba(255,255,255,.2)';
+      }
+      roundBar(x, H - bh, bw, bh, bw/2);
+      cx.fill();
+      if(playing) cx.restore();
+    }
+  }
+  requestAnimationFrame(drawViz);
+
+  /* 跑马灯无缝复制 */
+  var tk = $('ticker');
+  tk.innerHTML += tk.innerHTML;
+
+  /* 初始化 */
+  syncStats();
+  render();
+  moveInd();
+  setTimeout(moveInd, 60);
+})();
+</script>
+</body>
+</html>
